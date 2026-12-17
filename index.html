@@ -1884,6 +1884,15 @@ function injectUpgradeCard(){
     ap.insertBefore(card, ap.firstChild);
   }
 }
+function tierQueueStatusText(){
+  var left=Math.max(0, TIER.FREE_DAILY_MAX - TIER.totalCount);
+  var leftText=left+' of '+TIER.FREE_DAILY_MAX+' alerts left today';
+  if(!TIER.delayedQueue.length) return 'No alerts queued yet - '+leftText;
+  var earliest=Math.min.apply(null,TIER.delayedQueue.map(function(i){return i.queuedAt;}));
+  var ms=Math.max(0,earliest+TIER.DELAY_MS-Date.now());
+  var m=Math.floor(ms/60000),sec=Math.floor((ms%60000)/1000);
+  return TIER.delayedQueue.length+' queued - next alert in '+m+':'+(sec<10?'0':'')+sec+' - '+leftText;
+}
 function tierUpdateUI(){
   var el=document.getElementById('tier-badge');
   if(!el)return;
@@ -1905,18 +1914,17 @@ function tierUpdateUI(){
   }
   var bar=document.getElementById('tier-delay-bar');
   if(bar) bar.style.display=tierIsDelayed()?'flex':'none';
-  if(tierIsDelayed()&&TIER.delayedQueue.length){
+  if(tierIsDelayed()){
+    var cd0=document.getElementById('delay-countdown');
+    if(cd0) cd0.textContent=tierQueueStatusText();
     if(!window._delayCountdownInterval){
       window._delayCountdownInterval=setInterval(function(){
         var cd=document.getElementById('delay-countdown');
         if(!cd)return;
-        if(TIER.isPro||!TIER.delayedQueue.length){
+        if(TIER.isPro||!tierIsDelayed()){
           clearInterval(window._delayCountdownInterval);window._delayCountdownInterval=null;cd.textContent='';return;
         }
-        var earliest=Math.min.apply(null,TIER.delayedQueue.map(function(i){return i.queuedAt;}));
-        var ms=Math.max(0,earliest+TIER.DELAY_MS-Date.now());
-        var m=Math.floor(ms/60000),s=Math.floor((ms%60000)/1000);
-        cd.textContent='Next alert in: '+m+':'+(s<10?'0':'')+s;
+        cd.textContent=tierQueueStatusText();
       },1000);
     }
   }else if(window._delayCountdownInterval){
@@ -1952,7 +1960,7 @@ function tierFlushDelayed(){
     archiveAlert(a);
     fireNotification(a);
   });
-  if(ready.length){ updCounts(); renderAlerts(); }
+  if(ready.length){ updCounts(); renderAlerts(); tierUpdateUI(); }
 }
 // Flush delayed queue every 30 seconds
 setInterval(tierFlushDelayed, 30000);
