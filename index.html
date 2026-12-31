@@ -637,7 +637,7 @@ body:has(#mob-ai-modal.open) #chat-fab,body:has(#mob-ai-modal.open) #fb-fab{disp
 
 <!-- ─── LANDING OVERLAY ──────────────────────────────────────────────────── -->
 <div id="landing-overlay">
-  <button class="land-lang" id="land-lang-btn" title="Language" type="button"><span id="land-lang-flag" style="display:inline-flex;align-items:center"></span><span id="land-lang-lbl">EN</span></button>
+  <button class="land-lang" id="land-lang-btn" title="Language" aria-label="Language" type="button"><span id="land-lang-flag" style="display:inline-flex;align-items:center"></span><span id="land-lang-lbl">EN</span></button>
   <div class="land-card">
     <div class="land-logo">
       <svg viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -824,8 +824,8 @@ body:has(#mob-ai-modal.open) #chat-fab,body:has(#mob-ai-modal.open) #fb-fab{disp
     </div>
     <button id="hdr-pro-btn" onclick="showUpgradeModal()"><span data-i18n="btn_pro" data-i18n-prefix="★ ">★ PRO</span></button>
     <div class="badge"><div class="dot pulse" id="live-dot"></div><span id="live-txt" style="color:var(--gr);font-size:10px;letter-spacing:1px" data-i18n="btn_live">LIVE</span></div>
-    <button class="ghost" id="snd-btn" title="EXTREME alert sound" style="padding:4px 8px;font-size:14px" aria-pressed="true" data-i18n-attr="title:hdr_sound_title">&#128266;</button>
-    <button class="ghost" id="lang-btn" title="Language" style="padding:4px 8px;font-size:10px;letter-spacing:.5px;display:inline-flex;align-items:center;gap:6px"><span id="lang-btn-flag" style="display:inline-flex;align-items:center"></span><span id="lang-btn-lbl">EN</span></button>
+    <button class="ghost" id="snd-btn" title="EXTREME alert sound" aria-label="EXTREME alert sound" style="padding:4px 8px;font-size:14px" aria-pressed="true" data-i18n-attr="title:hdr_sound_title">&#128266;</button>
+    <button class="ghost" id="lang-btn" title="Language" aria-label="Language" style="padding:4px 8px;font-size:10px;letter-spacing:.5px;display:inline-flex;align-items:center;gap:6px"><span id="lang-btn-flag" style="display:inline-flex;align-items:center"></span><span id="lang-btn-lbl">EN</span></button>
     <button class="ghost" id="pause-btn"><span data-i18n="btn_pause" data-i18n-prefix="⏸ ">⏸ PAUSE</span></button>
   </div>
 </div>
@@ -988,7 +988,7 @@ body:has(#mob-ai-modal.open) #chat-fab,body:has(#mob-ai-modal.open) #fb-fab{disp
     <div class="imod-hdr">
       <span class="imod-ic" id="info-icon"></span>
       <span class="imod-title" id="info-title" data-i18n="info_title">Alert Info</span>
-      <button class="imod-x" id="info-close">&#10005;</button>
+      <button class="imod-x" id="info-close" aria-label="Close alert info">&#10005;</button>
     </div>
     <div class="imod-body" id="info-body"></div>
     <div class="imod-foot">
@@ -1004,7 +1004,7 @@ body:has(#mob-ai-modal.open) #chat-fab,body:has(#mob-ai-modal.open) #fb-fab{disp
     <div class="imod-hdr">
       <span class="imod-ic" id="shared-icon"></span>
       <span class="imod-title" id="shared-title">Shared signal</span>
-      <button class="imod-x" id="shared-close">&#10005;</button>
+      <button class="imod-x" id="shared-close" aria-label="Close shared signal">&#10005;</button>
     </div>
     <div class="imod-body" id="shared-body"></div>
     <div class="imod-foot">
@@ -1019,7 +1019,7 @@ body:has(#mob-ai-modal.open) #chat-fab,body:has(#mob-ai-modal.open) #fb-fab{disp
   <div class="omod">
     <div class="imod-hdr">
       <span class="imod-title" style="color:var(--ac)" data-i18n="ord_title" data-i18n-prefix="&#9672; ">&#9672; CONFIRM ORDER</span>
-      <button class="imod-x" id="ord-x">&#10005;</button>
+      <button class="imod-x" id="ord-x" aria-label="Close order confirmation">&#10005;</button>
     </div>
     <div style="padding:14px 18px">
       <div class="mi" id="ord-body"></div>
@@ -1745,7 +1745,7 @@ function showLangModal(){
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">'
       +'<div><div style="color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.5px">&#127760; '+t('lang_title')+'</div>'
       +'<div style="color:var(--tx3);font-size:9px;letter-spacing:1.5px;margin-top:2px">'+t('lang_desc').toUpperCase()+'</div></div>'
-      +'<button id="close-lang" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
+      +'<button id="close-lang" aria-label="Close language picker" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
     +'</div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+cards+'</div>'
     +'</div>';
@@ -3596,7 +3596,7 @@ function showUpgradeModal(){
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">'
       +'<div><div style="color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.5px">&#9733; '+t('up_title')+'</div>'
       +'<div style="color:var(--tx3);font-size:9px;letter-spacing:1.5px;margin-top:2px">'+t('up_tagline')+'</div></div>'
-      +'<button id="close-upgrade" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
+      +'<button id="close-upgrade" aria-label="Close upgrade" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
     +'</div>'
     +'<div style="background:rgba(245,194,0,.06);border:1px solid rgba(245,194,0,.2);padding:14px 16px;margin-bottom:18px;display:flex;align-items:center;gap:12px">'
       +'<span style="font-size:22px;color:var(--or)">&#9888;</span>'
@@ -3849,7 +3849,7 @@ function showHistoryModal(){
     +'<div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--bdr2);flex-shrink:0">'
       +'<div><div style="color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.5px">&#9201; '+t('hi_title')+'</div>'
       +'<div style="color:var(--tx3);font-size:9px;letter-spacing:1.5px;margin-top:2px">'+t('hi_tagline')+'</div></div>'
-      +'<button id="close-hist" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
+      +'<button id="close-hist" aria-label="Close history" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
     +'</div>'
     +'<div style="overflow-y:auto;flex:1;padding:14px 4px">'+body+'</div>'
     +(days.length?'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-top:1px solid var(--bdr2);flex-shrink:0"><div style="color:var(--tx3);font-size:9px;line-height:1.5">'+t('hi_export_note')+'</div><button id="export-hist" style="background:rgba(245,194,0,.12);border:1px solid rgba(245,194,0,.4);color:var(--gold);padding:8px 14px;font-size:9px;letter-spacing:1.2px;font-weight:700;cursor:pointer;white-space:nowrap">'+t('hi_export')+'</button></div>':'')
@@ -3875,7 +3875,7 @@ function showFeedbackModal(source){
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">'
       +'<div><div style="color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.5px">&#9993; '+t('fb_title')+'</div>'
       +'<div style="color:var(--tx3);font-size:9px;letter-spacing:1.5px;margin-top:2px">'+t('fb_tagline')+'</div></div>'
-      +'<button id="close-fb" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
+      +'<button id="close-fb" aria-label="Close feedback" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
     +'</div>'
     +'<label style="display:block;color:var(--tx3);font-size:8px;letter-spacing:1.5px;margin-bottom:4px">'+t('fb_category')+'</label>'
     +'<select id="fb-category" style="width:100%;padding:10px 12px;background:var(--bg3);border:1px solid var(--bdr);color:var(--tx);font-family:Inter,sans-serif;font-size:11px;outline:none;margin-bottom:12px;box-sizing:border-box">'
@@ -3956,7 +3956,7 @@ function showManageProModal(){
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'
       +'<div><div style="color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.5px">&#9733; POLYMIND PRO</div>'
       +'<div style="color:var(--gr);font-size:9px;letter-spacing:1.5px;margin-top:2px">&#10003; LIFETIME PRO ACTIVE</div></div>'
-      +'<button id="close-manage" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
+      +'<button id="close-manage" aria-label="Close PolyMind Pro" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
     +'</div>'
     +'<div style="background:var(--bg3);border:1px solid var(--bdr);padding:12px 14px;margin-bottom:14px">'
       +'<div style="color:var(--tx3);font-size:8px;letter-spacing:1.5px;margin-bottom:4px">YOUR ACTIVATION CODE</div>'
@@ -4032,7 +4032,7 @@ function showRedeemModal(source){
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">'
       +'<div><div style="color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.5px">&#128273; '+t('rd_title')+'</div>'
       +'<div style="color:var(--tx3);font-size:9px;letter-spacing:1.5px;margin-top:2px">'+t('rd_tagline')+'</div></div>'
-      +'<button id="close-redeem" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
+      +'<button id="close-redeem" aria-label="Close redeem code" style="background:rgba(255,255,255,.05);border:1px solid var(--bdr2);color:var(--tx2);width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>'
     +'</div>'
     +'<div style="color:var(--tx2);font-size:11px;line-height:1.5;margin-bottom:14px">'+t('rd_desc')+'</div>'
     +'<input id="redeem-code" type="text" autocomplete="off" spellcheck="false" placeholder="PM-XXXX-XXXX-XXXX" style="width:100%;padding:13px 14px;background:var(--bg3);border:1px solid var(--bdr);color:var(--tx);font-family:\'JetBrains Mono\',monospace;font-size:13px;letter-spacing:1px;text-transform:uppercase;outline:none;margin-bottom:10px;box-sizing:border-box">'
@@ -4835,7 +4835,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <div id="mob-ai-handle"></div>
     <div id="mob-ai-hdr">
       <span id="mob-ai-title">◈ AI SIGNAL ANALYSIS</span>
-      <button id="mob-ai-close">&#10005;</button>
+      <button id="mob-ai-close" aria-label="Close AI signal analysis">&#10005;</button>
     </div>
     <div id="mob-ai-body">
       <div class="empty" style="height:200px">
@@ -4850,7 +4850,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div id="mob-cfg-sheet" style="display:none">
   <div id="mob-cfg-hdr">
     <span id="mob-cfg-title">&#9881; CONFIG &amp; STATUS</span>
-    <button id="mob-cfg-close">&#10005;</button>
+    <button id="mob-cfg-close" aria-label="Close config and status">&#10005;</button>
   </div>
   <div id="mob-cfg-body">
     <!-- Config content cloned from desktop panel at runtime -->
